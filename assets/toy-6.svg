@@ -1,0 +1,25 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 420' role='img' aria-label='原创潮玩角色'>
+<ellipse cx="210" cy="394" rx="130" ry="16" fill="#1B1B1B" opacity=".08"/>
+<ellipse cx="166" cy="374" rx="46" ry="24" fill="#EBCDA8"/>
+<ellipse cx="254" cy="374" rx="46" ry="24" fill="#EBCDA8"/>
+<ellipse cx="166" cy="371" rx="30" ry="12" fill="#FFF9F0" opacity=".5"/>
+<ellipse cx="254" cy="371" rx="30" ry="12" fill="#FFF9F0" opacity=".5"/>
+<g transform="rotate(20 104 286)"><ellipse cx="104" cy="286" rx="25" ry="58" fill="#FFEBD6"/></g>
+<g transform="rotate(-20 316 286)"><ellipse cx="316" cy="286" rx="25" ry="58" fill="#FFEBD6"/></g>
+<rect x="122" y="210" width="176" height="175" rx="88" fill="#FFEBD6"/>
+<ellipse cx="210" cy="304" rx="64" ry="62" fill="#FFF9F0"/>
+<ellipse cx="164" cy="286" rx="16" ry="26" fill="#fff" opacity=".16" transform="rotate(20 164 286)"/>
+<ellipse cx="210" cy="246" rx="92" ry="22" fill="#EBCDA8" opacity=".22"/>
+<g transform="rotate(-12 154 74)"><ellipse cx="154" cy="66" rx="34" ry="94" fill="#FFEBD6"/><ellipse cx="154" cy="74" rx="17" ry="66" fill="#FFB7D4"/></g>
+<g transform="rotate(12 266 74)"><ellipse cx="266" cy="66" rx="34" ry="94" fill="#FFEBD6"/><ellipse cx="266" cy="74" rx="17" ry="66" fill="#FFB7D4"/></g>
+<circle cx="210" cy="158" r="106" fill="#FFEBD6"/>
+<ellipse cx="158" cy="96" rx="32" ry="15" fill="#fff" opacity=".3" transform="rotate(-32 158 96)"/>
+<circle cx="174" cy="164" r="14" fill="#332B33"/><circle cx="169.5" cy="159" r="5" fill="#fff"/><circle cx="179" cy="169" r="2.6" fill="#fff" opacity=".9"/>
+<circle cx="246" cy="164" r="14" fill="#332B33"/><circle cx="241.5" cy="159" r="5" fill="#fff"/><circle cx="251" cy="169" r="2.6" fill="#fff" opacity=".9"/>
+<ellipse cx="140" cy="196" rx="19" ry="10" fill="#FF9EB5" opacity=".55"/>
+<ellipse cx="280" cy="196" rx="19" ry="10" fill="#FF9EB5" opacity=".55"/>
+<path d="M194 203 Q202 212 210 203 Q218 212 226 203" fill="none" stroke="#332B33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 238 Q61.92 248.08 72 250 Q61.92 251.92 60 262 Q58.08 251.92 48 250 Q58.08 248.08 60 238 Z" fill="#FFD75E" opacity="1"/>
+<path d="M360 148 Q361.92 158.08 372 160 Q361.92 161.92 360 172 Q358.08 161.92 348 160 Q358.08 158.08 360 148 Z" fill="#FF9EB5" opacity="1"/>
+<path d="M82 110 Q83.6 118.4 92 120 Q83.6 121.6 82 130 Q80.4 121.6 72 120 Q80.4 118.4 82 110 Z" fill="#FFFFFF" opacity="1"/>
+</svg>

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   BORINIER 宝来纳尔 — Service Worker
+   作用：把网站的核心文件缓存一份，断网时也能打开。
+   策略：联网时优先拿最新的，断网时用缓存兜底。
+   ========================================================================== */
+
+const CACHE_NAME = 'borinier-v1';
+const INDEX_URL = new URL('./index.html', self.registration.scope).href;
+
+const PRECACHE_URLS = [
+  './index.html',
+  './styles.css',
+  './data.js',
+  './app.js',
+  './manifest.json',
+  './assets/favicon.png',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/icon-maskable-512.png',
+  './assets/apple-touch-icon.png',
+  './assets/brand/borinier-wordmark-blue.png',
+  './assets/brand/borinier-wordmark-white.png',
+  './assets/brand/borinier-mark-b-white-square.png',
+  './assets/toy-1.svg',
+  './assets/toy-2.svg',
+  './assets/toy-3.svg',
+  './assets/toy-4.svg',
+  './assets/toy-5.svg',
+  './assets/toy-6.svg',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches
+            .open(CACHE_NAME)
+            .then((cache) => cache.put(request, copy))
+            .catch(() => {});
+        }
+        return response;
+      })
+      .catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+
+        if (request.mode === 'navigate') {
+          const fallback = await caches.match(INDEX_URL);
+          if (fallback) return fallback;
+        }
+
+        return new Response('现在离线了，请联网后再试。', {
+          status: 503,
+          statusText: 'Offline',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
+      })
+  );
+});

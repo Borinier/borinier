@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BORINIER 宝来纳尔 · 原创潮玩｜把奇思妙想装进盲盒</title>
+  <meta name="description" content="BORINIER 宝来纳尔独立设计师原创潮玩。怪可爱星球系列盲盒与限定手办，小批量制作，限量发售。">
+  <meta name="theme-color" content="#FFFDF9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BORINIER">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BORINIER 宝来纳尔 · 原创潮玩">
+  <meta property="og:description" content="BORINIER 宝来纳尔：把奇思妙想，装进盲盒里。独立设计师原创潮玩，小批量制作，限量发售。">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="nav-shell">
+      <a class="logo" href="#top" aria-label="BORINIER 宝来纳尔 首页">
+        <img class="logo-wordmark" src="assets/brand/borinier-wordmark-blue.png" alt="BORINIER 宝来纳尔" width="2142" height="420">
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="#new">本周上新</a>
+        <a href="#series">怪可爱星球</a>
+        <a href="#about">设计师</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="install-button nav-install" type="button" data-install>安装 App</button>
+
+        <button class="cart-button" id="cartOpen" type="button" aria-label="打开购物车">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"></path>
+            <path d="M9 8.5a3 3 0 0 1 6 0"></path>
+          </svg>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+
+        <button class="menu-button" id="menuButton" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="移动端导航">
+        <a href="#new">本周上新</a>
+        <a href="#series">怪可爱星球</a>
+        <a href="#about">设计师</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <button class="install-button mobile-menu-install" type="button" data-install>安装 App</button>
+      <p class="mobile-menu-note">原创潮玩 · 小批量制作 · 限量发售</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首页主视觉：想改大标题、自我介绍、按钮文字，就在这里改 -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>原创潮玩 · 独立设计师</p>
+          <h1 id="heroTitle">把奇思妙想，<br>装进<span class="mark">盲盒</span>里。</h1>
+          <p class="hero-lead">你好，我是宝来纳尔。这里收录我做的每一只小怪物——它们有点怪，但都很可爱。小批量制作，售完不补。</p>
+          <div class="hero-cta">
+            <a class="button button--dark" href="#new">逛逛本周新品 <span aria-hidden="true">→</span></a>
+            <a class="button button--ghost" href="#about">认识设计师</a>
+          </div>
+          <ul class="hero-tags" aria-label="店铺特点">
+            <li>原创手绘</li>
+            <li>限量发售</li>
+            <li>小批量制作</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-ring" aria-hidden="true"></div>
+          <div class="hero-blob" aria-hidden="true"></div>
+          <img class="hero-toy" src="assets/toy-1.svg" alt="云朵朵：原创潮玩角色" width="420" height="420">
+          <div class="chip chip--edition">限量<br><strong>200</strong> 体</div>
+          <div class="chip chip--new">NEW<br>DROP</div>
+          <div class="chip chip--note">盲盒惊喜<br>随机发货</div>
+          <div class="hero-sticker" aria-hidden="true">
+            <img src="assets/brand/borinier-mark-b-white-square.png" alt="" width="512" height="512">
+            <small>2026</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 跑马灯：重复出现的那行字 -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>ORIGINAL DESIGN</span><span class="marquee-star">✦</span>
+          <span>原创潮玩</span><span class="marquee-star">✦</span>
+          <span>2026 WINTER DROP</span><span class="marquee-star">✦</span>
+          <span>盲盒惊喜</span><span class="marquee-star">✦</span>
+          <span>限量发售</span><span class="marquee-star">✦</span>
+          <span>小批量制作</span><span class="marquee-star">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>ORIGINAL DESIGN</span><span class="marquee-star">✦</span>
+          <span>原创潮玩</span><span class="marquee-star">✦</span>
+          <span>2026 WINTER DROP</span><span class="marquee-star">✦</span>
+          <span>盲盒惊喜</span><span class="marquee-star">✦</span>
+          <span>限量发售</span><span class="marquee-star">✦</span>
+          <span>小批量制作</span><span class="marquee-star">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>ORIGINAL DESIGN</span><span class="marquee-star">✦</span>
+          <span>原创潮玩</span><span class="marquee-star">✦</span>
+          <span>2026 WINTER DROP</span><span class="marquee-star">✦</span>
+          <span>盲盒惊喜</span><span class="marquee-star">✦</span>
+          <span>限量发售</span><span class="marquee-star">✦</span>
+          <span>小批量制作</span><span class="marquee-star">✦</span>
+        </div>
+        <div class="marquee-group">
+          <span>ORIGINAL DESIGN</span><span class="marquee-star">✦</span>
+          <span>原创潮玩</span><span class="marquee-star">✦</span>
+          <span>2026 WINTER DROP</span><span class="marquee-star">✦</span>
+          <span>盲盒惊喜</span><span class="marquee-star">✦</span>
+          <span>限量发售</span><span class="marquee-star">✦</span>
+          <span>小批量制作</span><span class="marquee-star">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 商品列表：商品、价格、图片路径在 data.js 里改，这里只负责展示 -->
+    <section class="section" id="new">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">THE NEW DROP</p>
+          <h2 class="section-title">本周上新</h2>
+        </div>
+        <div class="filters" role="group" aria-label="商品分类">
+          <button class="filter is-active" type="button" data-filter="all">全部</button>
+          <button class="filter" type="button" data-filter="blindbox">盲盒系列</button>
+          <button class="filter" type="button" data-filter="limited">限定手办</button>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="noscript">商品列表需要启用 JavaScript 才能显示，请开启后刷新页面。</p>
+      </noscript>
+
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="section-note">所有作品均为独立原创设计，与任何其他品牌无关。</p>
+    </section>
+
+    <!-- 系列展示：换图、换系列名都在这里 -->
+    <section class="section series" id="series">
+      <div class="series-card">
+        <div class="series-copy">
+          <p class="section-kicker">THE WORLD OF BORINIER</p>
+          <h2 class="section-title">怪可爱星球</h2>
+          <p class="series-text">六只性格各异的小怪物，从云朵、草莓、柠檬和薄荷里长出来。它们不负责治愈世界，只负责在你打开盒子的时候，让你开心一下。</p>
+          <div class="series-actions">
+            <button class="button button--dark" type="button" data-jump-filter="blindbox">查看盲盒系列 <span aria-hidden="true">→</span></button>
+            <span class="series-meta">首发 6 款 · 隐藏款随机</span>
+          </div>
+        </div>
+        <div class="series-art" aria-hidden="true">
+          <img src="assets/toy-2.svg" alt="" width="420" height="420">
+          <img src="assets/toy-3.svg" alt="" width="420" height="420">
+          <img src="assets/toy-5.svg" alt="" width="420" height="420">
+        </div>
+      </div>
+    </section>
+
+    <!-- 设计师介绍：写你自己的品牌故事 -->
+    <section class="section about" id="about">
+      <div class="about-card">
+        <div class="about-art" aria-hidden="true">
+          <div class="about-art-bg"></div>
+          <img src="assets/toy-6.svg" alt="" width="420" height="420">
+        </div>
+        <div class="about-copy">
+          <p class="section-kicker">ABOUT THE DESIGNER</p>
+          <h2 class="section-title">嗨，我是宝来纳尔。</h2>
+          <p>一名还在读书的独立设计师。白天上课，晚上画稿，把生活里的小情绪做成一只只奇奇怪怪、又可可爱爱的小家伙。</p>
+          <p>每一只都从手绘草稿开始，小批量打样、手工质检，再送到你手里。它们不完美，但都是独一无二的。</p>
+          <dl class="about-stats">
+            <div><dt>06</dt><dd>原创角色</dd></div>
+            <div><dt>100%</dt><dd>手绘设计</dd></div>
+            <div><dt>No.001</dt><dd>每只带编号</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 盲盒玩法：如果你不卖盲盒，可以改成你的售卖方式 -->
+    <section class="how" id="how">
+      <div class="how-inner">
+        <div class="how-head">
+          <p class="section-kicker">HOW IT WORKS</p>
+          <h2 class="section-title">盲盒怎么玩</h2>
+          <p>选一个系列，拆开惊喜，然后把它们摆在最显眼的地方。</p>
+        </div>
+        <ol class="steps">
+          <li class="step step--pink">
+            <span class="step-no">01</span>
+            <h3>选一个系列</h3>
+            <p>在「怪可爱星球」里挑一个喜欢的系列，盲盒款和限定款都可以单选。</p>
+          </li>
+          <li class="step step--yellow">
+            <span class="step-no">02</span>
+            <h3>拆开惊喜</h3>
+            <p>盲盒款式随机发货，拆开之前谁也不知道里面是谁——包括我。</p>
+          </li>
+          <li class="step step--mint">
+            <span class="step-no">03</span>
+            <h3>收藏与分享</h3>
+            <p>每只都带身份卡和编号。拍照、分享、交换，欢迎来小红书找我玩。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 常见问题：按你实际的发货、退换、付款规则修改 -->
+    <section class="section faq" id="faq">
+      <div class="faq-head">
+        <p class="section-kicker">FAQ</p>
+        <h2 class="section-title">常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>这是哪个品牌的盲盒？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>这是独立设计师品牌 BORINIER 宝来纳尔的个人原创作品站，不是泡泡玛特（POP MART）或任何其他品牌的官方店铺，与它们没有关联。</p>
+        </details>
+        <details>
+          <summary>盲盒是随机的吗？会重复吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>盲盒款随机发货。隐藏款概率和重复规则会写在每个系列的商品详情里，下单前请先确认。</p>
+        </details>
+        <details>
+          <summary>多久能发货？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>现货下单后 3–5 个工作日内发出；如遇预售或打样延期，会在页面和微信上提前说明。</p>
+        </details>
+        <details>
+          <summary>现在可以怎么付款？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>这个版本是展示与下单演示，还没有接入在线支付。正式上线后会跳转微店或小红书店铺，或通过微信确认后付款。</p>
+        </details>
+        <details>
+          <summary>支持退换吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>盲盒拆封后会影响二次销售，非质量问题不支持退换；如果收到破损或错发，拍照联系我，会负责处理。</p>
+        </details>
+        <details>
+          <summary>可以指定款式或整盒买吗？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>盲盒款不能指定；限定款和整盒购买可以加微信问库存，我会尽量帮你留。</p>
+        </details>
+        <details>
+          <summary>怎么把它装到手机或电脑上？<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>先把网站发布到 HTTPS 网址，然后：电脑用 Chrome / Edge，点地址栏右侧的安装图标或菜单里的“安装应用”；Android 用 Chrome 点右上角菜单 →“安装应用”或“添加到主屏幕”；iPhone 用 Safari 点底部的分享按钮 →“添加到主屏幕”。装好后就能像 App 一样从桌面打开。</p>
+        </details>
+      </div>
+      <p class="faq-foot">还有别的问题？<button class="text-button" type="button" data-copy-wechat>加微信问宝来纳尔 <span data-wechat>your_wechat_id</span></button></p>
+    </section>
+
+    <!-- 底部行动区 -->
+    <section class="cta">
+      <div class="cta-card">
+        <img class="cta-toy cta-toy--a" src="assets/toy-4.svg" alt="" width="420" height="420" aria-hidden="true">
+        <img class="cta-toy cta-toy--b" src="assets/toy-2.svg" alt="" width="420" height="420" aria-hidden="true">
+        <div class="cta-content">
+          <p class="section-kicker">BORINIER</p>
+          <h2>喜欢它们？<br>把它们带回家。</h2>
+          <p class="cta-text">现货数量有限，售完不补。也可以加微信，问问下一批什么时候来。</p>
+          <div class="cta-actions">
+            <a class="button button--dark" href="#new">去挑一只 <span aria-hidden="true">→</span></a>
+            <button class="button button--ghost" type="button" data-copy-wechat>加微信咨询</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚：联系方式、社交账号、免责声明 -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="logo logo--light" href="#top" aria-label="BORINIER 宝来纳尔 首页">
+          <img class="logo-wordmark" src="assets/brand/borinier-wordmark-white.png" alt="BORINIER 宝来纳尔" width="2142" height="420">
+        </a>
+        <p>把奇思妙想，装进盲盒里。<br>原创潮玩 · 小批量制作 · 限量发售。</p>
+        <button class="install-button footer-install" type="button" data-install>安装 App</button>
+      </div>
+      <div class="footer-col">
+        <h3>逛逛</h3>
+        <a href="#new">本周上新</a>
+        <a href="#series">怪可爱星球</a>
+        <a href="#about">设计师</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div class="footer-col">
+        <h3>找到我</h3>
+        <button class="contact-copy" type="button" data-copy-wechat>微信：<span data-wechat>your_wechat_id</span><small>点击复制</small></button>
+        <a href="mailto:hello@borinier.example">邮箱：<span data-email>hello@borinier.example</span></a>
+        <span class="footer-text">小红书 / 抖音：待填写</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> BORINIER 宝来纳尔. 保留所有权利。</p>
+      <p class="footer-disclaimer">本站为独立设计师个人网站，与泡泡玛特（POP MART）等任何品牌均无关联。盲盒商品请理性消费，未成年人请在监护人陪同下购买。</p>
+    </div>
+  </footer>
+
+  <!-- 商品详情 -->
+  <div class="overlay" id="productOverlay" hidden>
+    <div class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <button class="modal-close" type="button" data-close aria-label="关闭商品详情">×</button>
+      <div class="modal-media" id="modalMedia">
+        <img id="modalImage" src="assets/toy-1.svg" alt="" width="420" height="420">
+      </div>
+      <div class="modal-body">
+        <p class="modal-series" id="modalSeries">怪可爱星球 · 盲盒系列</p>
+        <h2 id="modalTitle">云朵朵</h2>
+        <p class="modal-price" id="modalPrice">¥69</p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <dl class="modal-specs" id="modalSpecs"></dl>
+        <p class="modal-note" id="modalNote"></p>
+        <button class="button button--dark button--full" id="modalAdd" type="button">加入购物车</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 购物车 -->
+  <div class="overlay overlay--drawer" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-head">
+        <h2 id="cartTitle">购物车 <span id="cartTitleCount"></span></h2>
+        <button class="modal-close" type="button" data-close aria-label="关闭购物车">×</button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-foot" id="cartFoot">
+        <div class="cart-total"><span>合计</span><strong id="cartTotal">¥0</strong></div>
+        <p class="cart-ship">全国包邮 · 偏远地区除外</p>
+        <button class="button button--dark button--full" id="checkoutOpen" type="button">去结算</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 结算演示 -->
+  <div class="overlay" id="checkoutOverlay" hidden>
+    <div class="modal checkout-modal" role="dialog" aria-modal="true" aria-label="确认订单">
+      <button class="modal-close" type="button" data-close aria-label="关闭结算">×</button>
+
+      <div id="checkoutFormView">
+        <p class="section-kicker">CHECKOUT</p>
+        <h2>确认订单</h2>
+        <p class="checkout-demo">演示模式：本站尚未接入在线支付。提交后会生成订单意向，请添加微信 <strong data-wechat>your_wechat_id</strong> 并把订单信息发给设计师。</p>
+        <div class="checkout-summary" id="checkoutSummary"></div>
+        <form id="checkoutForm" novalidate>
+          <div class="form-row">
+            <label>收货人
+              <input name="name" type="text" autocomplete="name" required placeholder="怎么称呼你">
+            </label>
+            <label>手机号
+              <input name="phone" type="tel" autocomplete="tel" required placeholder="用于联系发货">
+            </label>
+          </div>
+          <label>收货地址
+            <textarea name="address" rows="2" required placeholder="省 / 市 / 区 / 详细地址"></textarea>
+          </label>
+          <label>备注（选填）
+            <input name="note" type="text" placeholder="例如：想要哪一款、什么时候发货">
+          </label>
+          <p class="form-error" id="formError" hidden>请填写收货人、手机号和收货地址。</p>
+          <button class="button button--dark button--full" type="submit">生成订单意向</button>
+        </form>
+      </div>
+
+      <div class="checkout-success" id="checkoutSuccess" hidden>
+        <div class="success-badge" aria-hidden="true">✓</div>
+        <h2>订单意向已生成</h2>
+        <p>订单不会自动发送给设计师。请复制下面的信息，添加微信 <strong data-wechat>your_wechat_id</strong> 发送给我，确认库存后付款。</p>
+        <pre class="order-text" id="orderText"></pre>
+        <div class="success-actions">
+          <button class="button button--dark" type="button" id="copyOrder">复制订单信息</button>
+          <button class="button button--ghost" type="button" id="finishOrder">继续逛逛</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 安装 App 说明 -->
+  <div class="overlay" id="installOverlay" hidden>
+    <div class="modal install-modal" role="dialog" aria-modal="true" aria-labelledby="installTitle" aria-describedby="installLead">
+      <button class="modal-close" type="button" data-close aria-label="关闭安装说明">×</button>
+      <p class="section-kicker">INSTALL AS APP</p>
+      <h2 id="installTitle">把 BORINIER 装成 App</h2>
+      <p class="install-lead" id="installLead">装好后可以像 App 一样从桌面或主屏幕打开，不用每次输入网址。手机和电脑都支持。</p>
+      <div class="install-native" id="installNative" hidden>
+        <button class="button button--brand button--full" id="installNativeButton" type="button">一键安装到这台设备</button>
+        <p>浏览器会弹出安装确认，点“安装”即可。</p>
+      </div>
+      <div class="install-steps">
+        <div class="install-step">
+          <span class="install-step-tag">电脑</span>
+          <h3>Chrome / Edge</h3>
+          <p>点地址栏右侧的安装图标，或浏览器菜单 →「安装应用 / 将此站点作为应用安装」。</p>
+        </div>
+        <div class="install-step">
+          <span class="install-step-tag">Android</span>
+          <h3>Chrome 浏览器</h3>
+          <p>点右上角菜单 →「安装应用」或「添加到主屏幕」。</p>
+        </div>
+        <div class="install-step">
+          <span class="install-step-tag">iPhone</span>
+          <h3>Safari 浏览器</h3>
+          <p>点底部的分享按钮 →「添加到主屏幕」。</p>
+        </div>
+      </div>
+      <p class="install-note">安装前请确认你是通过 <strong>https://</strong> 的线上网址访问；直接双击本地文件时，浏览器不允许安装。</p>
+      <button class="button button--dark button--full" type="button" data-close>知道了</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
