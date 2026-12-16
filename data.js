@@ -7,10 +7,9 @@
 
 window.BORINIER_CONFIG = {
   // 你的微信号：页面上所有“加微信”的地方都会同步显示这个
-  // 这是占位值，上线前一定要改成你自己的真实微信号
-  wechat: 'your_wechat_id',
+  wechat: 'whqnzdngdg',
   // 你的联系邮箱
-  email: 'hello@borinier.example',
+  email: '1057763017@qq.com',
 };
 
 // 作品数据：改价格、改文案、加新作品都在这里。

@@ -12,8 +12,8 @@
      ---------------------------------------------------------------------- */
 
   const CONFIG = {
-    wechat: 'your_wechat_id',
-    email: 'hello@borinier.example',
+    wechat: 'whqnzdngdg',
+    email: '1057763017@qq.com',
     ...(window.BORINIER_CONFIG || {}),
   };
 
