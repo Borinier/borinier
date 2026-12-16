@@ -4,7 +4,7 @@
    策略：联网时优先拿最新的，断网时用缓存兜底。
    ========================================================================== */
 
-const CACHE_NAME = 'borinier-v1';
+const CACHE_NAME = 'borinier-v3';
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 
 const PRECACHE_URLS = [
@@ -21,12 +21,7 @@ const PRECACHE_URLS = [
   './assets/brand/borinier-wordmark-blue.png',
   './assets/brand/borinier-wordmark-white.png',
   './assets/brand/borinier-mark-b-white-square.png',
-  './assets/toy-1.svg',
-  './assets/toy-2.svg',
-  './assets/toy-3.svg',
-  './assets/toy-4.svg',
-  './assets/toy-5.svg',
-  './assets/toy-6.svg',
+  './assets/works/li-tang-luo-yue-hua-v2.webp',
 ];
 
 self.addEventListener('install', (event) => {

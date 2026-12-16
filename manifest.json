@@ -1,7 +1,7 @@
 {
   "name": "BORINIER 宝来纳尔 · 原创潮玩",
   "short_name": "BORINIER",
-  "description": "BORINIER 宝来纳尔独立设计师原创潮玩，怪可爱星球系列盲盒与限定手办。",
+  "description": "BORINIER 宝来纳尔「初象」系列首件作品《李唐落月花》——个人原创潮玩设计。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -38,7 +38,7 @@
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "怪可爱星球商品列表"
+      "label": "初象系列作品展示"
     },
     {
       "src": "preview/desktop-hero.png",
@@ -50,8 +50,8 @@
   ],
   "shortcuts": [
     {
-      "name": "本周上新",
-      "short_name": "新品",
+      "name": "首发作品",
+      "short_name": "首发",
       "url": "./index.html#new",
       "icons": [
         {

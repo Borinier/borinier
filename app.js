@@ -34,6 +34,21 @@
   const prefersReducedMotion = () => motionQuery.matches;
   const formatPrice = (value) => `¥${value}`;
 
+  function categoryLabel(product) {
+    if (product.categoryName) return product.categoryName;
+    if (product.category === 'blindbox') return '盲盒';
+    if (product.category === 'limited') return '限定';
+    return '作品';
+  }
+
+  function categoryLabelLong(product) {
+    const label = categoryLabel(product);
+    if (label === '盲盒') return '盲盒系列';
+    if (label === '限定') return '限定手办';
+    if (label === '首发') return '首发作品';
+    return label;
+  }
+
   // 读取 / 保存购物车。某些浏览器在 file:// 下会禁用 localStorage，所以全部包了 try。
   const STORAGE_KEY = 'borinier-cart-v1';
 
@@ -88,17 +103,18 @@
   const cartTotalEl = $('#cartTotal');
 
   function renderProducts() {
+    productGrid.classList.toggle('product-grid--single', PRODUCTS.length === 1);
     productGrid.innerHTML = PRODUCTS.map((product, index) => {
-      const categoryLabel = product.category === 'blindbox' ? '盲盒' : '限定';
+      const label = categoryLabel(product);
       return `
         <article class="product-card reveal" data-category="${product.category}" style="--delay:${index * 70}ms">
           <button class="product-media" type="button" data-open-product="${product.id}" style="--tint:${product.tint}" aria-label="查看 ${product.name} 详情">
-            <img src="${product.image}" alt="${product.name} 潮玩角色" width="420" height="420" loading="lazy">
+            <img src="${product.image}" alt="${product.name} 潮玩作品" width="1280" height="1707" loading="lazy">
             <span class="product-tag product-tag--${product.tagStyle}">${product.tag}</span>
             <span class="product-quick" aria-hidden="true">查看详情</span>
           </button>
           <div class="product-info">
-            <p class="product-series">${product.series} · ${categoryLabel}</p>
+            <p class="product-series">${product.series} · ${label}</p>
             <div class="product-top">
               <h3 class="product-name">${product.name}</h3>
               <span class="product-price">${formatPrice(product.price)}</span>
@@ -122,9 +138,9 @@
     if (!items.length) {
       cartItemsEl.innerHTML = `
         <div class="cart-empty">
-          <img src="assets/toy-1.svg" alt="" width="420" height="420">
+          <img src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="" width="1280" height="1707">
           <p>购物车还是空的</p>
-          <span>去挑一只喜欢的小怪物吧。</span>
+          <span>去挑一件喜欢的作品吧。</span>
           <button class="button button--ghost" type="button" data-close data-go="#new">去逛逛</button>
         </div>
       `;
@@ -144,9 +160,7 @@
                 <h3 class="cart-name">${product.name}</h3>
                 <span class="cart-price">${formatPrice(product.price * qty)}</span>
               </div>
-              <p class="cart-series">${product.series} · ${
-                product.category === 'blindbox' ? '盲盒' : '限定'
-              } · 单价 ${formatPrice(product.price)}</p>
+              <p class="cart-series">${product.series} · ${categoryLabel(product)} · 单价 ${formatPrice(product.price)}</p>
               <div class="cart-controls">
                 <div class="qty">
                   <button type="button" data-qty="${product.id}" data-step="-1" aria-label="减少 ${product.name} 的数量">−</button>
@@ -286,10 +300,8 @@
 
     activeProduct = product;
     $('#modalImage').src = product.image;
-    $('#modalImage').alt = `${product.name} 潮玩角色`;
-    $('#modalSeries').textContent = `${product.series} · ${
-      product.category === 'blindbox' ? '盲盒系列' : '限定手办'
-    }`;
+    $('#modalImage').alt = `${product.name} 潮玩作品`;
+    $('#modalSeries').textContent = `${product.series} · ${categoryLabelLong(product)}`;
     $('#modalTitle').textContent = product.name;
     $('#modalPrice').textContent = formatPrice(product.price);
     $('#modalDesc').textContent = product.story;
@@ -639,7 +651,7 @@
 
       const now = new Date();
       const pad = (number) => String(number).padStart(2, '0');
-      const orderNo = `MT${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(
+      const orderNo = `BR${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(
         now.getDate()
       )}-${Math.floor(1000 + Math.random() * 9000)}`;
       const items = cartEntries();
