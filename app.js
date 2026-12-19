@@ -418,7 +418,7 @@
     }
 
     const staticTargets = $$(
-      '.section-head, .series-card, .about-card, .how-head, .faq-head, .faq-list, .faq-foot, .cta-card, .footer-inner'
+      '.section-head, .poster-promo-inner, .series-card, .story-head, .story-grid, .story-quote, .about-card, .how-head, .faq-head, .faq-list, .faq-foot, .cta-card, .footer-inner'
     );
     staticTargets.forEach((element) => element.classList.add('reveal'));
 
