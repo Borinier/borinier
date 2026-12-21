@@ -3568,6 +3568,91 @@ button {
   }
 }
 
+/* ---------- 首页品牌动画 ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.brand-film {
+  position: relative;
+  background: #fff;
+}
+
+.brand-film-media {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - var(--header-h));
+  max-height: calc(100svh - var(--header-h));
+  object-fit: contain;
+  background: #fff;
+}
+
+.brand-film-toggle {
+  position: absolute;
+  right: clamp(12px, 2.4vw, 28px);
+  bottom: clamp(12px, 2.4vw, 28px);
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(26, 23, 24, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  box-shadow: 0 6px 20px rgba(26, 23, 24, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.brand-film-toggle:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.brand-film-toggle svg {
+  display: block;
+}
+
+.brand-film-toggle .icon-play {
+  display: block;
+}
+
+.brand-film-toggle .icon-pause {
+  display: none;
+}
+
+.brand-film-toggle:not(.is-paused) .icon-play {
+  display: none;
+}
+
+.brand-film-toggle:not(.is-paused) .icon-pause {
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .brand-film-toggle {
+    right: 12px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
 /* ---------- 减少动态效果 ---------- */
 
 @media (prefers-reduced-motion: reduce) {

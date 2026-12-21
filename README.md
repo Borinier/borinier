@@ -2,7 +2,7 @@
 
 这是一个**已经能运行**的静态个人潮玩网站：展示作品、看详情、加购物车、生成下单意向，手机和电脑都能看，还可以**安装成 App**（PWA），断网也能打开已经缓存过的页面。
 
-现在网站的主视觉和展示作品已经换成 **「初象」系列的第一件作品《李唐落月花》**。之前的 6 个占位角色和对应的旧文案已经移除；页面按“单件作品展示”来排版。
+现在网站的第一面是 **BORINIER 品牌动画**（16:9、自动静音循环、可暂停），下面保留深色作品主视觉，展示作品是 **「初象」系列的第一件作品《李唐落月花》**。之前的 6 个占位角色和对应的旧文案已经移除；页面按“单件作品展示”来排版。
 
 - 线上仓库：<https://github.com/Borinier/borinier>
 - 线上地址：<https://borinier.github.io/borinier/>
@@ -15,8 +15,9 @@
 
 ## 现在包含
 
-- 首页主视觉（使用《李唐落月花》）
-- 首页第一屏已改为深色电影海报风格：深蓝夜空、衬线英文大标题、暖橙中文作品名、细字距英文小标，以及会随滚动切换深浅的导航
+- 首页第一面：**BORINIER 品牌动画**（`assets/video/borinier-brand-film.mp4`），自动播放、静音循环，右下角有播放 / 暂停按钮；系统开启“减少动态效果”时不自动播放，先显示封面图
+- 作品主视觉（使用《李唐落月花》）
+- 作品主视觉保留深色电影海报风格：深蓝夜空、衬线英文大标题、暖橙中文作品名、细字距英文小标；导航滚到作品主视觉时会切深色，滚开恢复浅色
 - 「初象」系列介绍
 - 设计海报宣传区（商品展示主图保持不变）
 - 作品故事：设计理念、角色解读与引句
@@ -29,7 +30,9 @@
 
 目前只有一件作品，所以商品区没有分类筛选按钮；以后在 `data.js` 里加第二件作品，页面会自动回到多列商品布局。
 
-![桌面端首页](preview/desktop-hero.png)
+![首页品牌动画](preview/desktop-film.png)
+
+![作品主视觉](preview/desktop-hero.png)
 
 ![初象系列展示](preview/desktop-series.png)
 
@@ -37,7 +40,9 @@
 
 ![作品故事展示](preview/desktop-story.png)
 
-![手机端首页](preview/mobile-hero.png)
+![手机端首页](preview/mobile-film.png)
+
+![手机端作品主视觉](preview/mobile-hero.png)
 
 整页长图：`preview/desktop-full.png`。商品详情、购物车、结算页和安装弹窗的截图也都在 `preview/` 里。
 
@@ -53,10 +58,11 @@
 | `sw.js` | 离线缓存；断网时用缓存打开核心页面 | 一般不用动 |
 | `assets/works/` | **商品展示作品图片**，当前是 `li-tang-luo-yue-hua-v2.webp` | 换作品图时改 |
 | `assets/promo/` | **设计宣传海报**，当前是 `li-tang-luo-yue-hua-poster.webp`；与商品主图分开 | 换海报时改 |
+| `assets/video/` | **首页品牌动画和封面图**：`borinier-brand-film.mp4`、`borinier-brand-film-poster.webp` | 换动画时改 |
 | `assets/` | favicon（`favicon.png`）、App 图标 | 换品牌图时改 |
 | `assets/brand/` | 你提供的 Logo 原图、透明字标、B 标记 | 换 Logo 时改 |
 | `assets/fonts/` | 首页英文大标题使用的 Bodoni Moda 字体与 OFL 授权文件；不想要自定义字体时，可把 `.hero-cinema-en` 的 `font-family` 改回 `Georgia` 系统字体 | 一般不用 |
-| `preview/` | 效果截图；`manifest.json` 的 `screenshots` 用到了其中两张，删截图时记得同步删 manifest 里的 `screenshots` 字段 | 不用 |
+| `preview/` | 效果截图；`manifest.json` 的 `screenshots` 用到了其中四张，删截图时记得同步删 manifest 里的 `screenshots` 字段 | 不用 |
 
 > 没有构建步骤。改完保存、刷新浏览器就能看到变化。改大范围之前，先把整个文件夹复制一份当备份。
 
@@ -95,7 +101,7 @@ window.BORINIER_CONFIG = {
 各个区块前面已经加了注释，例如：
 
 ```html
-<!-- 首页主视觉：想改大标题、自我介绍、按钮文字，就在这里改 -->
+<!-- 作品主视觉：想改大标题、自我介绍、按钮文字，就在这里改 -->
 ```
 
 按注释找会很快。
@@ -164,7 +170,7 @@ window.BORINIER_CONFIG = {
 
 1. 建议保留 **3:4 竖图**，尺寸 1280×1707 或更大；把新图放到 `assets/works/`，文件名用英文。
 2. 把上面几处的路径改成新文件名。产品卡、主视觉、系列和设计师区域的图片框会按竖图排版。
-3. 系列图和设计师区域仍使用浅色画框，主体周围留一点空白会更接近当前效果；首页第一屏现在把同一张图放在深色海报画布上，使用细线边框，改为暗色前请确认主体边缘清晰。
+3. 系列图和设计师区域仍使用浅色画框，主体周围留一点空白会更接近当前效果；作品主视觉把同一张图放在深色海报画布上，使用细线边框，改为暗色前请确认主体边缘清晰。
 4. 当前图片已替换为不带旧标识的版本。作品图的版权、使用授权，以及是否需要用文字披露 AI 生成信息，请按你的实际情况和平台要求确认。换图后，记得检查 `data.js` 的 `note` 是否需要同步修改。
 5. **设计海报**在 `assets/promo/li-tang-luo-yue-hua-poster.webp`，商品主图仍然是 `assets/works/li-tang-luo-yue-hua-v2.webp`，两者互不影响。换海报时替换这个文件（或改 `index.html` 里 `#poster` 的两处链接），商品展示图不用动。海报旁的“查看完整海报”按钮会直接打开大图。
 6. 首页英文大标题使用本地字体 `assets/fonts/bodoni-moda-latin.woff2`（Bodoni Moda，SIL Open Font License 1.1），授权原文在 `assets/fonts/OFL.txt`。不想加载这个字体时，把 `.hero-cinema-en` 的 `font-family` 改回 `Georgia, "Times New Roman", serif` 即可。
@@ -180,7 +186,19 @@ App 图标和 favicon 目前仍是 BORINIER 的 B 标记，不需要跟着作品
 
 要换品牌 Logo 时，替换 `assets/brand/` 里的原图、透明字标和 B 标记，保持文件名即可。
 
-### 5. 换配色
+### 5. 换首页品牌动画
+
+首页第一面是 `assets/video/borinier-brand-film.mp4`，封面图是 `assets/video/borinier-brand-film-poster.webp`。当前视频是 1920×1080、20 秒、H.264、无音频、循环播放，约 4.4MB。
+
+想换视频时：
+
+1. 用同名文件替换 `assets/video/borinier-brand-film.mp4`。建议保持 **16:9、H.264（`.mp4`）**，这样手机和电脑都容易播放。
+2. 用新视频里的一帧替换封面图 `assets/video/borinier-brand-film-poster.webp`。封面会在视频加载前、系统开启“减少动态效果”、或自动播放被浏览器拦截时显示。当前视频没有声音，页面会自动静音；如果以后换成带声音的视频，现有实现也不会自动播放声音。
+3. 如果视频里的文字变了，顺手修改 `index.html` 里 `#brandFilmDesc` 的隐藏说明，让读屏用户知道画面内容。
+4. 视频不放进 `sw.js` 的预缓存（避免 Range 请求和离线缓存问题）；离线时首页会显示封面图，其他页面仍可正常离线打开。
+5. 手机端为了不裁切视频里的文字，会保持 16:9 完整显示；桌面端会尽量占满第一屏，但超出屏幕高度时会自动缩小。视频下面保留原来的深色作品主视觉。
+
+### 6. 换配色
 
 打开 `styles.css`，最上面的 `:root` 里：
 
@@ -191,7 +209,7 @@ App 图标和 favicon 目前仍是 BORINIER 的 B 标记，不需要跟着作品
 --mint: #7fe3c6;
 ```
 
-首页第一屏的深蓝、暖橙、星点、圆形光晕和深色导航样式，在 `styles.css` 靠后的 `/* 首页电影感主视觉 / 深色导航 */` 区块里（搜索 `hero--cinema`、`hero-cinema-`、`is-hero-dark`）。「初象」系列的青绿色渐变仍搜索 `series-card`、`about-art-bg`。如果更换 Logo 的颜色，需要同时替换 `assets/brand/` 里的透明字标和 App 图标；首页深色导航里的字标会自动反白，切回浅色导航时恢复蓝色。
+作品主视觉的深蓝、暖橙、星点、圆形光晕和深色导航样式，在 `styles.css` 靠后的 `/* 首页电影感主视觉 / 深色导航 */` 区块里（搜索 `hero--cinema`、`hero-cinema-`、`is-hero-dark`）；首页品牌动画的白色舞台、最大高度和暂停按钮搜索 `brand-film`。「初象」系列的青绿色渐变仍搜索 `series-card`、`about-art-bg`。如果更换 Logo 的颜色，需要同时替换 `assets/brand/` 里的透明字标和 App 图标；深色导航里的字标会自动反白，切回浅色导航时恢复蓝色。
 
 ## 二、发布和安装 App
 
@@ -229,7 +247,8 @@ App 图标和 favicon 目前仍是 BORINIER 的 B 标记，不需要跟着作品
 - 装好后会从桌面 / 主屏幕打开，没有浏览器地址栏，有启动画面和图标；打开过一次后，核心页面可以离线打开。
 - 联网时会优先取最新文件，所以改了页面后重新上传，刷新就能看到。如果发现还是旧内容，先强制刷新；再不行就在浏览器里清除该网址的站点数据，或重新安装。
 - 这是 **PWA**，不是 App Store / 安卓应用商店里的原生安装包。好处是一套代码电脑手机都能装，不用分别开发。以后如果一定要安卓 `.apk`，可以用 Capacitor 或 PWABuilder 再打包；iOS 安装包需要苹果开发者账号，门槛更高，第一版不建议走这条路。
-- `sw.js` 里的缓存名现在是 `borinier-v6`；以后如果想让所有旧缓存强制失效，可以把数字改大（如 `borinier-v7`）。
+- `sw.js` 里的缓存名现在是 `borinier-v7`；以后如果想让所有旧缓存强制失效，可以把数字改大（如 `borinier-v8`）。
+- 首页品牌动画（`.mp4`）没有放进 Service Worker 预缓存，避免视频分段请求被缓存截断；断网时首页显示封面图，其他已缓存页面仍能打开。
 
 ## 三、卖货和收款（最重要的一节）
 
@@ -306,7 +325,8 @@ App 图标和 favicon 目前仍是 BORINIER 的 B 标记，不需要跟着作品
 
 ## 六、上线前检查清单
 
-- [x] 首页主视觉已换成《李唐落月花》，并改为深色电影海报风格
+- [x] 首页第一面已加入 BORINIER 品牌动画，可暂停、支持减少动态效果
+- [x] 作品主视觉已换成《李唐落月花》，并改为深色电影海报风格
 - [x] 作品名、系列「初象」、旧占位角色已移除
 - [x] App 图标、favicon 仍是 BORINIER 的 B 标记
 - [x] 设计海报已加入，商品展示主图保持不变

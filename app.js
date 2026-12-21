@@ -430,6 +430,86 @@
     $$('.reveal:not(.is-visible)').forEach((element) => revealObserver.observe(element));
   }
 
+  function setupBrandFilm() {
+    const film = $('#brandFilm');
+    if (!film) return;
+
+    const toggle = $('[data-film-toggle]');
+    let userPaused = prefersReducedMotion();
+    let visible = true;
+
+    const sync = () => {
+      if (!toggle) return;
+      const paused = film.paused || film.ended;
+      toggle.classList.toggle('is-paused', paused);
+      toggle.setAttribute('aria-label', paused ? '播放品牌动画' : '暂停品牌动画');
+      toggle.title = paused ? '播放品牌动画' : '暂停品牌动画';
+    };
+
+    const tryPlay = () => {
+      if (userPaused || !visible) return;
+      film.muted = true;
+      const playing = film.play();
+      if (playing && typeof playing.then === 'function') {
+        playing.then(sync).catch(() => {
+          userPaused = true;
+          sync();
+        });
+      }
+    };
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        if (film.paused || film.ended) {
+          userPaused = false;
+          tryPlay();
+        } else {
+          userPaused = true;
+          film.pause();
+        }
+      });
+    }
+
+    film.addEventListener('play', sync);
+    film.addEventListener('pause', sync);
+    film.addEventListener('error', () => {
+      userPaused = true;
+      if (toggle) toggle.hidden = true;
+      sync();
+    });
+
+    if (supportsObserver) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            visible = entry.isIntersecting;
+            if (visible) {
+              tryPlay();
+            } else {
+              film.pause();
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+      observer.observe(film);
+    } else {
+      tryPlay();
+    }
+
+    if (userPaused) film.pause();
+    sync();
+
+    if (motionQuery.addEventListener) {
+      motionQuery.addEventListener('change', (event) => {
+        if (event.matches) {
+          userPaused = true;
+          film.pause();
+        }
+      });
+    }
+  }
+
   /* ----------------------------------------------------------------------
      8. 事件绑定
      ---------------------------------------------------------------------- */
@@ -710,16 +790,19 @@
 
   function setupHeader() {
     const header = $('.site-header');
-    const hero = $('.hero');
+    const darkSection = $('.hero--cinema');
     const themeColor = $('meta[name="theme-color"]');
     const update = () => {
       header.classList.toggle('is-scrolled', window.scrollY > 8);
-      const heroDark = hero
-        ? hero.getBoundingClientRect().bottom > header.offsetHeight * 0.6
-        : false;
-      header.classList.toggle('is-hero-dark', heroDark);
+      let darkActive = false;
+      if (darkSection) {
+        const rect = darkSection.getBoundingClientRect();
+        const edge = header.offsetHeight + 1;
+        darkActive = rect.top <= edge && rect.bottom > edge;
+      }
+      header.classList.toggle('is-hero-dark', darkActive);
       if (themeColor) {
-        themeColor.setAttribute('content', heroDark ? '#050d16' : '#fffdf9');
+        themeColor.setAttribute('content', darkActive ? '#050d16' : '#fffdf9');
       }
     };
     window.addEventListener('scroll', update, { passive: true });
@@ -839,6 +922,7 @@
     renderProducts();
     renderCart();
     setupReveals();
+    setupBrandFilm();
     setupMenu();
     setupOverlayBehavior();
     setupClicks();

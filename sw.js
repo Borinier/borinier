@@ -4,7 +4,7 @@
    策略：联网时优先拿最新的，断网时用缓存兜底。
    ========================================================================== */
 
-const CACHE_NAME = 'borinier-v6';
+const CACHE_NAME = 'borinier-v7';
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 
 const PRECACHE_URLS = [
@@ -22,6 +22,7 @@ const PRECACHE_URLS = [
   './assets/brand/borinier-wordmark-white.png',
   './assets/brand/borinier-mark-b-white-square.png',
   './assets/fonts/bodoni-moda-latin.woff2',
+  './assets/video/borinier-brand-film-poster.webp',
   './assets/works/li-tang-luo-yue-hua-v2.webp',
   './assets/promo/li-tang-luo-yue-hua-poster.webp',
 ];
@@ -56,6 +57,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  /* 视频交给浏览器原生处理（支持 Range 请求和字节范围缓存）；
+     离线时首屏会回退到已经缓存的封面图。 */
+  if (url.pathname.endsWith('.mp4') || request.headers.has('range')) return;
 
   event.respondWith(
     fetch(request)

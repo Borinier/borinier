@@ -1,15 +1,15 @@
 {
   "name": "BORINIER 宝来纳尔 · 原创潮玩",
   "short_name": "BORINIER",
-  "description": "BORINIER 宝来纳尔「初象」系列首件作品《李唐落月花》——设计师荼荼的个人原创潮玩设计。",
+  "description": "BORINIER 宝来纳尔品牌动画与「初象」系列首件作品《李唐落月花》——设计师荼荼的个人原创潮玩设计。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#050d16",
-  "theme_color": "#050d16",
+  "background_color": "#FFFDF9",
+  "theme_color": "#FFFDF9",
   "categories": ["shopping", "lifestyle"],
   "prefer_related_applications": false,
   "icons": [
@@ -34,6 +34,13 @@
   ],
   "screenshots": [
     {
+      "src": "preview/mobile-film.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "首页品牌动画"
+    },
+    {
       "src": "preview/mobile-products.png",
       "sizes": "780x1688",
       "type": "image/png",
@@ -41,11 +48,18 @@
       "label": "初象系列作品展示"
     },
     {
-      "src": "preview/desktop-hero.png",
+      "src": "preview/desktop-film.png",
       "sizes": "1440x1000",
       "type": "image/png",
       "form_factor": "wide",
       "label": "BORINIER 首页"
+    },
+    {
+      "src": "preview/desktop-hero.png",
+      "sizes": "1440x1000",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "作品主视觉"
     }
   ],
   "shortcuts": [

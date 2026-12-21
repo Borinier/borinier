@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BORINIER 宝来纳尔 · 初象系列｜李唐落月花</title>
   <meta name="description" content="BORINIER 宝来纳尔「初象」系列首件作品《李唐落月花》——设计师荼荼的个人潮玩设计，以东方意象为题，月色、花影与水波收进一件潮玩。">
-  <meta name="theme-color" content="#050d16">
+  <meta name="theme-color" content="#FFFDF9">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="BORINIER">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BORINIER 宝来纳尔 · 初象系列｜李唐落月花">
   <meta property="og:description" content="设计师荼荼的「初象」系列首件作品《李唐落月花》。把月色、花影与水波，做成可以捧在手心的潮玩。">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="assets/video/borinier-brand-film-poster.webp" as="image" type="image/webp">
   <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
@@ -22,7 +23,7 @@
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <header class="site-header is-hero-dark" id="top">
+  <header class="site-header" id="top">
     <div class="nav-shell">
       <a class="logo" href="#top" aria-label="BORINIER 宝来纳尔 首页">
         <img class="logo-wordmark" src="assets/brand/borinier-wordmark-blue.png" alt="BORINIER 宝来纳尔" width="2142" height="420">
@@ -66,7 +67,33 @@
   </header>
 
   <main id="main">
-    <!-- 首页主视觉：想改大标题、自我介绍、按钮文字，就在这里改 -->
+    <!-- 首页第一面：品牌动画。视频和封面图都在 assets/video/ -->
+    <section class="brand-film" aria-labelledby="brandFilmTitle">
+      <h2 id="brandFilmTitle" class="sr-only">BORINIER 宝来纳尔品牌动画</h2>
+      <video
+        id="brandFilm"
+        class="brand-film-media"
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="assets/video/borinier-brand-film-poster.webp"
+        aria-describedby="brandFilmDesc"
+      >
+        <source src="assets/video/borinier-brand-film.mp4" type="video/mp4">
+      </video>
+      <p id="brandFilmDesc" class="sr-only">白色背景上的品牌字样动画：依次出现“create design”“borinier”“showcase your creativity and ideas to the fullest”，最后出现蓝色 BORINIER 标志和“see you in 2027”。这段动画没有声音。</p>
+      <button class="brand-film-toggle is-paused" type="button" data-film-toggle aria-label="播放品牌动画" title="播放品牌动画">
+        <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"></path>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z" fill="currentColor"></path>
+        </svg>
+      </button>
+    </section>
+
+    <!-- 作品主视觉：想改大标题、自我介绍、按钮文字，就在这里改 -->
     <section class="hero hero--cinema" aria-labelledby="heroTitle">
       <div class="hero-cinema-inner">
         <div class="hero-cinema-copy">
