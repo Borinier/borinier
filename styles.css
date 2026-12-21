@@ -3,6 +3,14 @@
    配色、圆角、版式都集中在变量里，改起来很容易。
    ========================================================================== */
 
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("assets/fonts/bodoni-moda-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
 :root {
   --ink: #1a1718;
   --ink-soft: #665f62;
@@ -3112,6 +3120,451 @@ button {
 @media (max-width: 560px) {
   .product-grid.product-grid--single .product-media {
     padding: 10px;
+  }
+}
+
+/* ---------- 首页电影感主视觉 / 深色导航 ---------- */
+
+.logo-wordmark {
+  transition: filter 0.25s ease;
+}
+
+.site-header.is-hero-dark {
+  background: #050d16;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-header.is-hero-dark .logo-wordmark {
+  filter: brightness(0) invert(1);
+}
+
+.site-header.is-hero-dark .primary-nav a {
+  color: rgba(242, 231, 213, 0.72);
+}
+
+.site-header.is-hero-dark .primary-nav a:hover {
+  color: #fff;
+}
+
+.site-header.is-hero-dark .primary-nav a::after {
+  background: #e59b61;
+}
+
+.site-header.is-hero-dark .cart-button {
+  border-color: rgba(242, 231, 213, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f2e7d5;
+}
+
+.site-header.is-hero-dark .cart-button:hover {
+  border-color: #f2e7d5;
+  background: #f2e7d5;
+  color: #07111c;
+}
+
+.site-header.is-hero-dark .menu-button {
+  border-color: rgba(242, 231, 213, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.site-header.is-hero-dark .menu-button span {
+  background: #f2e7d5;
+}
+
+.site-header.is-hero-dark .cart-count {
+  border-color: #050d16;
+  background: #e59b61;
+  color: #07111c;
+}
+
+.site-header.is-hero-dark .install-button:hover {
+  background: #f2e7d5;
+  color: #07111c;
+}
+
+.site-header.is-hero-dark .mobile-menu {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background: #07131f;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.42);
+}
+
+.site-header.is-hero-dark .mobile-menu a {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  color: #f2e7d5;
+}
+
+.site-header.is-hero-dark .mobile-menu-note {
+  color: rgba(242, 231, 213, 0.58);
+}
+
+.site-header.is-hero-dark :focus-visible,
+.hero--cinema :focus-visible {
+  outline-color: #e59b61;
+}
+
+.hero--cinema {
+  background: radial-gradient(
+      760px 540px at 80% 46%,
+      rgba(229, 157, 99, 0.17) 0,
+      rgba(5, 13, 22, 0) 64%
+    ),
+    radial-gradient(
+      720px 520px at 0% 0%,
+      rgba(62, 107, 145, 0.17) 0,
+      rgba(5, 13, 22, 0) 58%
+    ),
+    linear-gradient(180deg, #050d16 0%, #07131f 52%, #08111b 100%);
+  color: #f2e7d5;
+}
+
+.hero--cinema::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  background-repeat: no-repeat;
+  background-image: radial-gradient(
+      circle at 7% 19%,
+      rgba(255, 255, 255, 0.55) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 18% 9%,
+      rgba(255, 255, 255, 0.35) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 29% 17%,
+      rgba(255, 255, 255, 0.5) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 43% 7%,
+      rgba(255, 255, 255, 0.33) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 57% 22%,
+      rgba(255, 255, 255, 0.46) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 69% 8%,
+      rgba(255, 255, 255, 0.35) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 86% 20%,
+      rgba(255, 255, 255, 0.55) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 93% 58%,
+      rgba(255, 255, 255, 0.38) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 9% 66%,
+      rgba(255, 255, 255, 0.32) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 21% 82%,
+      rgba(255, 255, 255, 0.4) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 37% 90%,
+      rgba(255, 255, 255, 0.3) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 64% 84%,
+      rgba(255, 255, 255, 0.36) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 79% 69%,
+      rgba(255, 255, 255, 0.45) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      circle at 88% 93%,
+      rgba(255, 255, 255, 0.28) 0 1px,
+      transparent 1.5px
+    );
+}
+
+.hero-cinema-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  max-width: 1240px;
+  min-height: 690px;
+  margin: 0 auto;
+  padding: 64px 24px 84px;
+}
+
+.hero-cinema-copy {
+  max-width: 650px;
+}
+
+.hero-cinema-kicker {
+  margin: 0 0 26px;
+  color: rgba(242, 231, 213, 0.62);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.hero--cinema h1 {
+  margin: 0;
+}
+
+.hero-cinema-en {
+  display: block;
+  color: #f2e7d5;
+  font-family: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, 5.6vw, 5rem);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 0.97;
+}
+
+.hero-cinema-zh {
+  display: block;
+  margin-top: 20px;
+  color: #e59b61;
+  font-family: "Noto Serif SC", "Songti SC", "STSong", SimSun, serif;
+  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  line-height: 1.4;
+}
+
+.hero-cinema-meta {
+  margin: 22px 0 0;
+  color: rgba(242, 231, 213, 0.56);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.hero-cinema-lead {
+  max-width: 30em;
+  margin: 30px 0 34px;
+  color: rgba(242, 231, 213, 0.74);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-cinema-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button--cinema {
+  border-color: #f0e3d0;
+  background: #f0e3d0;
+  color: #07111b;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.button--cinema:hover {
+  border-color: #fff7e8;
+  background: #fff7e8;
+  color: #07111b;
+  box-shadow: 0 18px 44px rgba(229, 155, 97, 0.18);
+}
+
+.button--cinema-ghost {
+  border-color: rgba(240, 227, 208, 0.3);
+  background: transparent;
+  color: #f2e7d5;
+}
+
+.button--cinema-ghost:hover {
+  border-color: rgba(240, 227, 208, 0.62);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.hero-cinema-visual {
+  position: relative;
+  display: grid;
+  min-height: 620px;
+  place-items: center;
+}
+
+.hero-cinema-moon {
+  position: absolute;
+  width: min(95%, 560px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(242, 231, 213, 0.13);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(229, 155, 97, 0.17) 0,
+    rgba(229, 155, 97, 0.05) 45%,
+    rgba(5, 13, 22, 0) 70%
+  );
+}
+
+.hero-cinema-moon::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border: 1px solid rgba(242, 231, 213, 0.06);
+  border-radius: 50%;
+}
+
+.hero-cinema-art {
+  position: relative;
+  z-index: 1;
+  width: min(78%, 420px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(242, 231, 213, 0.28);
+  border-radius: 2px;
+  background: #0a1722;
+  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.5);
+}
+
+.hero-cinema-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.marquee {
+  background: #040b13;
+  color: rgba(242, 231, 213, 0.74);
+}
+
+.marquee-star {
+  color: #e59b61;
+}
+
+@media (max-width: 1024px) {
+  .hero-cinema-inner {
+    gap: 32px;
+    min-height: 600px;
+    padding: 56px 24px 72px;
+  }
+
+  .hero-cinema-en {
+    font-size: clamp(2.9rem, 5.6vw, 4.2rem);
+  }
+
+  .hero-cinema-visual {
+    min-height: 540px;
+  }
+
+  .hero-cinema-art {
+    width: min(82%, 380px);
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-cinema-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-height: 0;
+    padding-top: 46px;
+    padding-bottom: 64px;
+  }
+
+  .hero-cinema-copy {
+    max-width: 620px;
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+
+  .hero-cinema-lead {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .hero-cinema-cta {
+    justify-content: center;
+  }
+
+  .hero-cinema-visual {
+    min-height: 460px;
+  }
+
+  .hero-cinema-art {
+    width: min(76%, 390px);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-cinema-inner {
+    gap: 18px;
+    padding: 38px 18px 52px;
+  }
+
+  .hero-cinema-kicker {
+    margin-bottom: 20px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+
+  .hero-cinema-en {
+    font-size: clamp(2.35rem, 10.5vw, 2.9rem);
+  }
+
+  .hero-cinema-zh {
+    margin-top: 15px;
+    font-size: 1.18rem;
+    letter-spacing: 0.28em;
+  }
+
+  .hero-cinema-meta {
+    margin-top: 16px;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+  }
+
+  .hero-cinema-lead {
+    margin: 22px 0 26px;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .hero-cinema-cta .button {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+
+  .hero-cinema-visual {
+    min-height: 380px;
+  }
+
+  .hero-cinema-moon {
+    width: min(88%, 350px);
+  }
+
+  .hero-cinema-art {
+    width: min(86%, 320px);
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-cinema-cta .button {
+    width: 100%;
   }
 }
 

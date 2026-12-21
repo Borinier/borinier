@@ -710,8 +710,20 @@
 
   function setupHeader() {
     const header = $('.site-header');
-    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    const hero = $('.hero');
+    const themeColor = $('meta[name="theme-color"]');
+    const update = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+      const heroDark = hero
+        ? hero.getBoundingClientRect().bottom > header.offsetHeight * 0.6
+        : false;
+      header.classList.toggle('is-hero-dark', heroDark);
+      if (themeColor) {
+        themeColor.setAttribute('content', heroDark ? '#050d16' : '#fffdf9');
+      }
+    };
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
     update();
   }
 
