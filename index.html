@@ -16,6 +16,8 @@
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="manifest" href="manifest.json">
   <link rel="preload" href="assets/video/borinier-brand-film-poster.webp" as="image" type="image/webp">
+  <link rel="preload" href="assets/brand/borinier-wordmark-blue.png" as="image" type="image/png">
+  <link rel="preload" href="assets/works/li-tang-luo-yue-hua-v2.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme-studio.css">
@@ -29,17 +31,45 @@
     <video
       id="introFilm"
       class="intro-media"
+      autoplay
       muted
       playsinline
-      preload="none"
+      preload="auto"
       poster="assets/video/borinier-brand-film-poster.webp"
       aria-describedby="introFilmDesc"
     >
       <source src="assets/video/borinier-brand-film.mp4" type="video/mp4">
     </video>
+    <script>
+      (function () {
+        var intro = document.getElementById('intro');
+        var film = document.getElementById('introFilm');
+        if (!intro || !film) return;
+        var markError = function () {
+          intro.dataset.mediaError = '1';
+        };
+        film.addEventListener('error', markError);
+        Array.prototype.forEach.call(film.querySelectorAll('source'), function (source) {
+          source.addEventListener('error', markError);
+        });
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          film.removeAttribute('autoplay');
+          film.preload = 'none';
+          try {
+            film.pause();
+          } catch (error) {}
+          return;
+        }
+        film.muted = true;
+        try {
+          var attempt = film.play();
+          if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+        } catch (error) {}
+      })();
+    </script>
     <p id="introFilmDesc" class="sr-only">白色背景上的品牌字样动画：依次出现“create design”“borinier”“showcase your creativity and ideas to the fullest”，最后出现蓝色 BORINIER 标志和“see you in 2027”。这段动画没有声音。</p>
     <div class="intro-loading" aria-hidden="true">
-      <img src="assets/brand/borinier-wordmark-blue.png" alt="" width="2142" height="420">
+      <img src="assets/brand/borinier-wordmark-blue.png" alt="" width="2142" height="420" decoding="async">
     </div>
     <div class="intro-controls">
       <button class="brand-film-toggle is-paused" type="button" data-film-toggle aria-label="播放开场动画" title="播放开场动画">
@@ -50,7 +80,9 @@
           <path d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z" fill="currentColor"></path>
         </svg>
       </button>
-      <button class="button button--dark intro-skip" type="button" data-film-skip>跳过开场 <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="intro-skip-wrap">
+      <button class="button button--dark intro-skip" type="button" data-film-skip>跳过开场动画 <span aria-hidden="true">→</span></button>
     </div>
     <div class="intro-progress" aria-hidden="true"><span data-film-progress></span></div>
   </div>
@@ -60,7 +92,7 @@
   <header class="site-header" id="top">
     <div class="nav-shell">
       <a class="logo" href="#top" aria-label="BORINIER 宝来纳尔 首页">
-        <img class="logo-wordmark" src="assets/brand/borinier-wordmark-blue.png" alt="BORINIER 宝来纳尔" width="2142" height="420">
+        <img class="logo-wordmark" src="assets/brand/borinier-wordmark-blue.png" alt="BORINIER 宝来纳尔" width="2142" height="420" decoding="async">
       </a>
 
       <nav class="primary-nav" aria-label="主导航">
@@ -122,7 +154,7 @@
         <div class="hero-cinema-visual">
           <div class="hero-cinema-moon" aria-hidden="true"></div>
           <figure class="hero-cinema-art">
-            <img src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="李唐落月花：初象系列首件潮玩作品" width="1280" height="1707">
+            <img src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="李唐落月花：初象系列首件潮玩作品" width="1280" height="1707" fetchpriority="high" decoding="async">
           </figure>
         </div>
       </div>
@@ -197,7 +229,7 @@
         </div>
         <div class="poster-art">
           <a class="poster-frame" href="assets/promo/li-tang-luo-yue-hua-poster.webp" target="_blank" rel="noopener" aria-label="打开《李唐落月花》完整设计海报">
-            <img src="assets/promo/li-tang-luo-yue-hua-poster.webp" alt="《李唐落月花》「初象」系列设计海报，画面中有作品形象与 BORINIER 字样" width="1536" height="2304" loading="lazy">
+            <img src="assets/promo/li-tang-luo-yue-hua-poster-thumb.webp" alt="《李唐落月花》「初象」系列设计海报，画面中有作品形象与 BORINIER 字样" width="1024" height="1536" loading="lazy" decoding="async">
           </a>
         </div>
       </div>
@@ -217,7 +249,7 @@
         </div>
         <div class="series-art">
           <div class="series-art-frame">
-            <img src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="初象系列首件作品《李唐落月花》" width="1280" height="1707">
+            <img src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="初象系列首件作品《李唐落月花》" width="1280" height="1707" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -254,7 +286,7 @@
         <div class="about-art" aria-hidden="true">
           <div class="about-art-bg"></div>
           <div class="about-art-frame">
-            <img src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="" width="1280" height="1707">
+            <img src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="" width="1280" height="1707" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="about-copy">
@@ -355,7 +387,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="logo" href="#top" aria-label="BORINIER 宝来纳尔 首页">
-          <img class="logo-wordmark" src="assets/brand/borinier-wordmark-blue.png" alt="BORINIER 宝来纳尔" width="2142" height="420">
+          <img class="logo-wordmark" src="assets/brand/borinier-wordmark-blue.png" alt="BORINIER 宝来纳尔" width="2142" height="420" loading="lazy" decoding="async">
         </a>
         <p>把奇思妙想，做成潮玩。<br>原创潮玩 · 初象系列 · 独立设计。</p>
         <button class="install-button footer-install" type="button" data-install>安装 App</button>
@@ -385,7 +417,7 @@
     <div class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
       <button class="modal-close" type="button" data-close aria-label="关闭商品详情">×</button>
       <div class="modal-media" id="modalMedia">
-        <img id="modalImage" src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="" width="1280" height="1707">
+        <img id="modalImage" src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="" width="1280" height="1707" loading="lazy" decoding="async">
       </div>
       <div class="modal-body">
         <p class="modal-series" id="modalSeries">初象 · 首发作品</p>

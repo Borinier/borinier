@@ -92,11 +92,23 @@ html.intro-active body {
   z-index: auto;
 }
 
+.intro-skip-wrap {
+  position: absolute;
+  right: 0;
+  bottom: calc(clamp(22px, 3vw, 38px) + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
 .intro-skip {
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 0 22px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 13px;
+  pointer-events: auto;
 }
 
 .intro-progress {
@@ -129,9 +141,13 @@ main:focus {
     gap: 8px;
   }
 
+  .intro-skip-wrap {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
   .intro-skip {
-    min-height: 36px;
-    padding: 0 14px;
+    min-height: 40px;
+    padding: 0 18px;
     font-size: 12px;
   }
 

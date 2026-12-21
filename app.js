@@ -109,7 +109,7 @@
       return `
         <article class="product-card reveal" data-category="${product.category}" style="--delay:${index * 70}ms">
           <button class="product-media" type="button" data-open-product="${product.id}" style="--tint:${product.tint}" aria-label="查看 ${product.name} 详情">
-            <img src="${product.image}" alt="${product.name} 潮玩作品" width="1280" height="1707" loading="lazy">
+            <img src="${product.image}" alt="${product.name} 潮玩作品" width="1280" height="1707" loading="lazy" decoding="async">
             <span class="product-tag product-tag--${product.tagStyle}">${product.tag}</span>
             <span class="product-quick" aria-hidden="true">查看详情</span>
           </button>
@@ -138,7 +138,7 @@
     if (!items.length) {
       cartItemsEl.innerHTML = `
         <div class="cart-empty">
-          <img src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="" width="1280" height="1707">
+          <img src="assets/works/li-tang-luo-yue-hua-v2.webp" alt="" width="1280" height="1707" loading="lazy" decoding="async">
           <p>购物车还是空的</p>
           <span>去挑一件喜欢的作品吧。</span>
           <button class="button button--ghost" type="button" data-close data-go="#new">去逛逛</button>
@@ -153,7 +153,7 @@
         ({ product, qty }) => `
           <div class="cart-item" style="--tint:${product.tint}">
             <div class="cart-thumb">
-              <img src="${product.image}" alt="${product.name}" width="420" height="420">
+              <img src="${product.image}" alt="${product.name}" width="420" height="420" loading="lazy" decoding="async">
             </div>
             <div class="cart-info">
               <div class="cart-name-row">
@@ -449,6 +449,8 @@
     );
     let finished = false;
     let errorTimer = 0;
+    let loadTimer = 0;
+    let userPaused = false;
 
     const cleanup = () => {
       document.documentElement.classList.remove('intro-active');
@@ -471,6 +473,7 @@
 
       if (film && !film.paused) film.pause();
       window.clearTimeout(errorTimer);
+      window.clearTimeout(loadTimer);
       intro.classList.add('is-leaving');
 
       const delay = immediate || prefersReducedMotion() ? 0 : 620;
@@ -509,6 +512,7 @@
 
       film.addEventListener('playing', () => {
         window.clearTimeout(errorTimer);
+        window.clearTimeout(loadTimer);
         intro.classList.add('is-playing');
         sync();
       });
@@ -525,14 +529,15 @@
       };
       film.addEventListener('error', handleFilmError);
       $$('source', film).forEach((source) => source.addEventListener('error', handleFilmError));
-      if (film.error) handleFilmError();
+      if (film.error || intro.dataset.mediaError === '1') handleFilmError();
 
       // 有些浏览器会在脚本执行前就开始自动播放。
       if (!film.paused && film.readyState >= 2) {
         intro.classList.add('is-playing');
       }
 
-      const tryPlay = () => {
+      const tryPlay = (force = false) => {
+        if (finished || (userPaused && !force)) return;
         film.muted = true;
         const playing = film.play();
         if (playing && typeof playing.then === 'function') {
@@ -547,13 +552,35 @@
             finish();
             return;
           }
-          if (film.paused) tryPlay();
-          else film.pause();
+          if (film.paused) {
+            userPaused = false;
+            tryPlay(true);
+          } else {
+            userPaused = true;
+            film.pause();
+          }
         });
       }
 
-      film.preload = 'auto';
-      film.load();
+      // 自动播放被拦截时，等浏览器允许播放就绪，或用户第一次触碰开场后立即尝试。
+      film.addEventListener('canplay', () => {
+        if (!userPaused) tryPlay();
+      });
+      intro.addEventListener(
+        'pointerdown',
+        (event) => {
+          if (event.target.closest('[data-film-toggle], [data-film-skip]')) return;
+          if (!userPaused) tryPlay(true);
+        },
+        { once: true }
+      );
+
+      // 如果视频在 6 秒内始终没有可播放数据（网络卡住或请求被浏览器挂起），
+      // 自动收起开场，避免页面一直卡在加载字标上。
+      loadTimer = window.setTimeout(() => {
+        if (!finished && film.readyState < 2) finish();
+      }, 6000);
+
       tryPlay();
       sync();
     }
@@ -570,6 +597,38 @@
         if (event.matches) finish(true);
       });
     }
+  }
+
+  /* ----------------------------------------------------------------------
+     7.5 图片失败时自动重试一次
+     ---------------------------------------------------------------------- */
+
+  function setupImageRetries() {
+    const retry = (image) => {
+      if (!(image instanceof HTMLImageElement)) return;
+      if (image.dataset.retried === '1') return;
+
+      const source = image.getAttribute('src');
+      if (!source || source.startsWith('data:')) return;
+
+      image.dataset.retried = '1';
+      window.setTimeout(() => {
+        const separator = source.includes('?') ? '&' : '?';
+        image.src = `${source}${separator}retry=${Date.now()}`;
+      }, 700);
+    };
+
+    window.addEventListener(
+      'error',
+      (event) => {
+        if (event.target instanceof HTMLImageElement) retry(event.target);
+      },
+      true
+    );
+
+    $$('img').forEach((image) => {
+      if (image.complete && image.naturalWidth === 0) retry(image);
+    });
   }
 
   /* ----------------------------------------------------------------------
@@ -1040,6 +1099,7 @@
     renderCart();
     setupReveals();
     setupIntro();
+    setupImageRetries();
     setupMenu();
     setupOverlayBehavior();
     setupClicks();
