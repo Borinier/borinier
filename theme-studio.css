@@ -1,0 +1,963 @@
+/* ==========================================================================
+   BORINIER 宝来纳尔 — Studio theme
+   视觉参考：影视飓风官网的留白、黑白灰 + 品牌蓝、细字距导航、媒体卡片与粗体无衬线标题。
+   这一层只负责视觉覆盖，内容、购物车和交互仍由 index.html / app.js 控制。
+   ========================================================================== */
+
+:root {
+  --ink: #0b0c0e;
+  --ink-soft: #565b64;
+  --ink-mute: #6f747c;
+  --paper: #ffffff;
+  --paper-deep: #f4f6f7;
+  --line: #e5e7eb;
+  --brand-blue: #0024ff;
+  --pink: #0024ff;
+  --pink-soft: #eef1ff;
+  --yellow: #0024ff;
+  --mint: #dfe3e8;
+  --mint-soft: #f4f6f7;
+  --purple: #d6ddff;
+  --blue: #d6e0ff;
+  --header-h: 70px;
+  --display-font: "Arial Black", "Helvetica Neue", Arial, var(--font);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--ink);
+  color: #fff;
+}
+
+:focus-visible {
+  outline-color: var(--brand-blue);
+}
+
+/* ---------- 顶部导航 ---------- */
+
+.site-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: transparent;
+}
+
+.site-header.is-scrolled {
+  background: #fff;
+  border-bottom-color: var(--line);
+}
+
+.logo-wordmark {
+  height: 34px;
+}
+
+.nav-shell {
+  height: var(--header-h);
+}
+
+.primary-nav {
+  gap: 28px;
+  margin-right: auto;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.primary-nav a {
+  color: var(--ink-mute);
+  padding: 6px 0;
+  transition: color 0.2s ease, letter-spacing 0.2s ease, transform 0.2s ease;
+}
+
+.primary-nav a::after {
+  display: none;
+}
+
+.primary-nav a:hover {
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  transform: scale(1.04);
+}
+
+.install-button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.install-button:hover {
+  background: var(--brand-blue);
+  color: #fff;
+  transform: none;
+}
+
+.cart-button,
+.menu-button {
+  width: 42px;
+  height: 42px;
+  border-color: transparent;
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.cart-button:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  transform: none;
+}
+
+.menu-button span {
+  background: var(--ink);
+}
+
+.cart-count {
+  border-color: #fff;
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.mobile-menu {
+  border-bottom-color: var(--line);
+  background: #fff;
+}
+
+.mobile-menu a {
+  border-bottom-color: var(--line);
+  font-size: 16px;
+}
+
+.mobile-menu-note {
+  color: var(--ink-mute);
+}
+
+.site-header.is-hero-dark {
+  background: rgba(5, 7, 10, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-header.is-hero-dark .logo-wordmark {
+  filter: brightness(0) invert(1);
+}
+
+.site-header.is-hero-dark .primary-nav a {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.site-header.is-hero-dark .primary-nav a:hover {
+  color: #fff;
+}
+
+.site-header.is-hero-dark .install-button {
+  background: #fff;
+  color: var(--ink);
+}
+
+.site-header.is-hero-dark .install-button:hover {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.site-header.is-hero-dark .cart-button,
+.site-header.is-hero-dark .menu-button {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.site-header.is-hero-dark .cart-button:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.site-header.is-hero-dark .menu-button span {
+  background: #fff;
+}
+
+.site-header.is-hero-dark .cart-count {
+  border-color: #05070a;
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.site-header.is-hero-dark .mobile-menu {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background: #0c1118;
+}
+
+.site-header.is-hero-dark .mobile-menu a {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.site-header.is-hero-dark .mobile-menu-note {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.site-header.is-hero-dark .mobile-menu-install {
+  background: #fff;
+  color: var(--ink);
+}
+
+.site-header.is-hero-dark .mobile-menu-install:hover {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+/* ---------- 第一面品牌动画 ---------- */
+
+.brand-film-media {
+  background: #fff;
+}
+
+.brand-film-toggle {
+  width: 40px;
+  height: 40px;
+  border-color: transparent;
+  background: var(--paper-deep);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.brand-film-toggle:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  transform: none;
+}
+
+/* ---------- 通栏标题 / 按钮 ---------- */
+
+.section-kicker {
+  color: var(--ink-mute);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.section-title {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.section-note {
+  color: var(--ink-mute);
+}
+
+.button {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.button--dark {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+
+.button--dark:hover {
+  background: var(--brand-blue);
+  color: #fff;
+  box-shadow: none;
+}
+
+.button--ghost {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.button--ghost:hover {
+  border-color: var(--ink);
+}
+
+.button--soft {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.button--soft:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.button--brand {
+  background: var(--brand-blue);
+  color: #fff;
+  box-shadow: none;
+}
+
+.button--brand:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- 作品主视觉：保留深色媒体块，改为黑白灰 + 品牌蓝 ---------- */
+
+.hero--cinema {
+  background: radial-gradient(
+      960px 600px at 82% 47%,
+      rgba(0, 36, 255, 0.28) 0,
+      rgba(5, 7, 10, 0) 64%
+    ),
+    linear-gradient(180deg, #05070a 0%, #070b13 100%);
+  color: #fff;
+}
+
+.hero--cinema::before {
+  display: none;
+}
+
+.hero-cinema-kicker {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.hero-cinema-en {
+  color: #fff;
+  font-family: var(--display-font);
+  font-size: clamp(3rem, 5.4vw, 4.9rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.hero-cinema-zh {
+  margin-top: 18px;
+  color: #8ea5ff;
+  font-family: var(--font);
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.hero-cinema-meta {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.hero-cinema-lead {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.hero-cinema-cta .button {
+  border-radius: 6px;
+}
+
+.button--cinema {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.button--cinema:hover {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+  color: #fff;
+  box-shadow: none;
+}
+
+.button--cinema-ghost {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #fff;
+}
+
+.button--cinema-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.hero-cinema-moon {
+  display: none;
+}
+
+.hero-cinema-art {
+  border-color: rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: #0a0d12;
+  box-shadow: none;
+}
+
+.hero--cinema :focus-visible {
+  outline-color: #fff;
+}
+
+.marquee {
+  display: none;
+}
+
+/* ---------- 首发作品 ---------- */
+
+.product-media {
+  background: var(--paper-deep);
+  border-radius: 12px;
+}
+
+.product-grid.product-grid--single .product-media {
+  padding: 16px;
+}
+
+.product-card:hover .product-media img,
+.product-media:focus-visible img {
+  transform: scale(1.03);
+}
+
+.product-tag {
+  top: 14px;
+  right: 14px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.product-tag--hot {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.product-tag--limited {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+}
+
+.product-quick {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.product-name {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.product-series,
+.product-desc {
+  color: var(--ink-soft);
+}
+
+.product-price {
+  color: var(--brand-blue);
+}
+
+.product-info .button--soft {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.product-info .button--soft:hover {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+/* ---------- 设计海报：深色媒体块 ---------- */
+
+.poster-promo {
+  background:
+    radial-gradient(720px 560px at 82% 46%, rgba(0, 36, 255, 0.2) 0, rgba(5, 7, 10, 0) 64%),
+    #05070a;
+  color: #fff;
+}
+
+.poster-promo::before {
+  display: none;
+}
+
+.poster-promo .section-kicker {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.poster-promo .section-title {
+  color: #fff;
+  font-weight: 800;
+}
+
+.poster-text {
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.poster-byline {
+  color: rgba(255, 255, 255, 0.38);
+  font-weight: 600;
+}
+
+.poster-promo .button--brand {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.poster-promo .button--brand:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.poster-frame {
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.poster-frame:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- 初象系列 ---------- */
+
+.series-card {
+  border-radius: 16px;
+  background: var(--paper-deep);
+}
+
+.series-card::before,
+.series-card::after {
+  display: none;
+}
+
+.series-text {
+  color: var(--ink-soft);
+}
+
+.series-meta {
+  color: var(--ink-mute);
+}
+
+.series-art-frame {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+  box-shadow: none;
+  rotate: 0deg;
+}
+
+/* ---------- 作品故事 ---------- */
+
+.story-lead {
+  color: var(--ink-soft);
+}
+
+.story-block {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-deep);
+}
+
+.story-block--concept,
+.story-block--character {
+  background: var(--paper-deep);
+}
+
+.story-label {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.story-block p,
+.story-block--concept p,
+.story-block--character p {
+  color: var(--ink-soft);
+}
+
+.story-quote {
+  border-radius: 12px;
+  background: #05070a;
+}
+
+.story-quote::before {
+  display: none;
+}
+
+.story-quote-en {
+  color: #fff;
+  font-family: var(--font);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.story-quote-zh {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- 设计师 ---------- */
+
+.about-card {
+  border-radius: 16px;
+  background: var(--paper-deep);
+}
+
+.about-art-bg {
+  display: none;
+}
+
+.about-art-frame {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+  box-shadow: none;
+  rotate: 0deg;
+}
+
+.about-copy p {
+  color: var(--ink-soft);
+}
+
+.about-stats {
+  border-top-color: var(--line);
+}
+
+.about-stats dt {
+  color: var(--ink);
+}
+
+.about-stats dd {
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+
+/* ---------- 收藏流程 ---------- */
+
+.how {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.how .section-kicker {
+  color: var(--ink-mute);
+}
+
+.how-head p:last-child {
+  color: var(--ink-soft);
+}
+
+.step,
+.step--pink,
+.step--yellow,
+.step--mint {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.step:hover {
+  border-color: var(--ink);
+  transform: translateY(-4px);
+}
+
+.step-no {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper-deep);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.step p {
+  color: var(--ink-soft);
+}
+
+/* ---------- 常见问题 ---------- */
+
+.faq summary:hover {
+  color: var(--brand-blue);
+}
+
+.faq-icon {
+  border-color: transparent;
+  background: var(--paper-deep);
+}
+
+.text-button {
+  text-decoration-color: var(--brand-blue);
+}
+
+.text-button:hover {
+  color: var(--brand-blue);
+}
+
+/* ---------- 底部 CTA ---------- */
+
+.cta-card {
+  border-radius: 16px;
+  background: #05070a;
+}
+
+.cta-card::before,
+.cta-card::after {
+  display: none;
+}
+
+.cta .section-kicker {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.cta-card h2 {
+  color: #fff;
+  font-weight: 800;
+}
+
+.cta-text {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.cta-actions .button--dark {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+
+.cta-actions .button--dark:hover {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.cta-actions .button--ghost {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: #fff;
+}
+
+.cta-actions .button--ghost:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* ---------- 页脚 ---------- */
+
+.footer {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.footer-inner {
+  border-bottom-color: var(--line);
+}
+
+.footer-brand p {
+  color: var(--ink-soft);
+}
+
+.footer-col h3 {
+  color: var(--ink-mute);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.footer-col a,
+.footer-col .contact-copy,
+.footer-col .footer-text {
+  color: var(--ink-soft);
+}
+
+.footer-col a:hover,
+.footer-col .contact-copy:hover {
+  color: var(--brand-blue);
+}
+
+.contact-copy small {
+  color: var(--ink-mute);
+}
+
+.footer-bottom {
+  color: var(--ink-mute);
+}
+
+/* ---------- 弹层 / 详情 / 购物车 / 安装 ---------- */
+
+.overlay {
+  background: rgba(5, 7, 10, 0.58);
+}
+
+.modal {
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border-color: var(--line);
+  background: #fff;
+}
+
+.modal-close:hover {
+  background: var(--ink);
+  color: #fff;
+  rotate: 0deg;
+}
+
+.modal-media {
+  background: var(--paper-deep);
+}
+
+.modal-series {
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+
+.modal-desc {
+  color: var(--ink-soft);
+}
+
+.modal-price {
+  color: var(--brand-blue);
+}
+
+.modal-specs > div {
+  border-radius: 8px;
+  background: var(--paper-deep);
+}
+
+.modal-specs dt {
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+
+.modal-note {
+  color: var(--ink-mute);
+}
+
+.overlay.overlay--drawer {
+  background: rgba(5, 7, 10, 0.45);
+}
+
+.drawer {
+  background: #fff;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.16);
+}
+
+.drawer-foot {
+  background: #fff;
+}
+
+.cart-thumb {
+  border-radius: 8px;
+  background: var(--paper-deep);
+}
+
+.qty {
+  border-radius: 6px;
+}
+
+.checkout-demo {
+  border-radius: 8px;
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+}
+
+.checkout-summary {
+  border-radius: 8px;
+}
+
+#checkoutForm input,
+#checkoutForm textarea {
+  border-radius: 6px;
+}
+
+#checkoutForm input:focus,
+#checkoutForm textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(0, 36, 255, 0.18);
+}
+
+.success-badge {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.install-native {
+  border-radius: 8px;
+}
+
+.install-step,
+.install-step:nth-child(1),
+.install-step:nth-child(2),
+.install-step:nth-child(3) {
+  border-radius: 10px;
+  background: var(--paper-deep);
+}
+
+.install-step-tag {
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.install-step p {
+  color: var(--ink-soft);
+}
+
+.toast {
+  border-radius: 6px;
+  background: #05070a;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 560px) {
+  :root {
+    --header-h: 62px;
+  }
+
+  .logo-wordmark {
+    height: 28px;
+  }
+
+  .cart-button,
+  .menu-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-film-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero-cinema-en {
+    font-size: clamp(2.2rem, 10vw, 2.75rem);
+  }
+
+  .primary-nav {
+    font-size: 12px;
+  }
+}

@@ -802,7 +802,7 @@
       }
       header.classList.toggle('is-hero-dark', darkActive);
       if (themeColor) {
-        themeColor.setAttribute('content', darkActive ? '#050d16' : '#fffdf9');
+        themeColor.setAttribute('content', darkActive ? '#05070a' : '#ffffff');
       }
     };
     window.addEventListener('scroll', update, { passive: true });

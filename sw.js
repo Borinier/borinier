@@ -4,12 +4,13 @@
    策略：联网时优先拿最新的，断网时用缓存兜底。
    ========================================================================== */
 
-const CACHE_NAME = 'borinier-v7';
+const CACHE_NAME = 'borinier-v8';
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 
 const PRECACHE_URLS = [
   './index.html',
   './styles.css',
+  './theme-studio.css',
   './data.js',
   './app.js',
   './manifest.json',
@@ -21,7 +22,6 @@ const PRECACHE_URLS = [
   './assets/brand/borinier-wordmark-blue.png',
   './assets/brand/borinier-wordmark-white.png',
   './assets/brand/borinier-mark-b-white-square.png',
-  './assets/fonts/bodoni-moda-latin.woff2',
   './assets/video/borinier-brand-film-poster.webp',
   './assets/works/li-tang-luo-yue-hua-v2.webp',
   './assets/promo/li-tang-luo-yue-hua-poster.webp',
