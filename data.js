@@ -23,8 +23,8 @@ window.BORINIER_PRODUCTS = [
     series: '初象',
     category: 'release',
     categoryName: '首发',
-    // 暂定示例价格，上线售卖前改成你的真实价格（只写数字）
-    price: 699,
+    // 作品价格（只写数字）
+    price: 59,
     tag: '首发',
     tagStyle: 'limited',
     image: 'assets/works/li-tang-luo-yue-hua-v2.webp',
@@ -39,6 +39,6 @@ window.BORINIER_PRODUCTS = [
       ['材质', '待公布'],
       ['尺寸', '待公布'],
     ],
-    note: '当前页面为作品展示，价格与作品规格为暂定信息，正式发售前会更新。',
+    note: '当前页面为作品展示，材质与尺寸为暂定信息，正式发售前会更新。',
   },
 ];
