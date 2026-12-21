@@ -38,7 +38,7 @@
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "首页品牌动画"
+      "label": "打开 App 时的开场动画"
     },
     {
       "src": "preview/mobile-products.png",
@@ -52,7 +52,7 @@
       "sizes": "1440x1000",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "BORINIER 首页"
+      "label": "打开网站时的开场动画"
     },
     {
       "src": "preview/desktop-hero.png",

@@ -430,82 +430,144 @@
     $$('.reveal:not(.is-visible)').forEach((element) => revealObserver.observe(element));
   }
 
-  function setupBrandFilm() {
-    const film = $('#brandFilm');
-    if (!film) return;
+  function setupIntro() {
+    const intro = $('#intro');
+    if (!intro) return;
 
-    const toggle = $('[data-film-toggle]');
-    let userPaused = prefersReducedMotion();
-    let visible = true;
+    // 系统要求减少动态效果时，直接进入网站，不强行播放开场。
+    if (prefersReducedMotion()) {
+      intro.remove();
+      return;
+    }
+
+    const film = $('#introFilm', intro);
+    const toggle = $('[data-film-toggle]', intro);
+    const skip = $('[data-film-skip]', intro);
+    const progress = $('[data-film-progress]', intro);
+    const background = Array.from(document.body.children).filter(
+      (element) => element !== intro && element.tagName !== 'SCRIPT'
+    );
+    let finished = false;
+    let errorTimer = 0;
+
+    const cleanup = () => {
+      document.documentElement.classList.remove('intro-active');
+      background.forEach((element) => {
+        element.inert = false;
+      });
+      document.removeEventListener('keydown', onKeydown);
+
+      const main = $('#main');
+      if (main && intro.contains(document.activeElement)) {
+        main.focus({ preventScroll: true });
+      }
+
+      intro.remove();
+    };
+
+    const finish = (immediate = false) => {
+      if (finished) return;
+      finished = true;
+
+      if (film && !film.paused) film.pause();
+      window.clearTimeout(errorTimer);
+      intro.classList.add('is-leaving');
+
+      const delay = immediate || prefersReducedMotion() ? 0 : 620;
+      window.setTimeout(cleanup, delay);
+    };
+
+    const onKeydown = (event) => {
+      if (event.key === 'Escape') finish();
+    };
+
+    const updateProgress = () => {
+      if (!progress || !film) return;
+      const duration = Number.isFinite(film.duration) && film.duration > 0 ? film.duration : 0;
+      const ratio = duration ? Math.min(1, Math.max(0, film.currentTime / duration)) : 0;
+      progress.style.transform = `scaleX(${ratio})`;
+    };
 
     const sync = () => {
-      if (!toggle) return;
-      const paused = film.paused || film.ended;
+      if (!toggle || !film) return;
+      const paused = film.paused || film.ended || film.readyState === 0;
       toggle.classList.toggle('is-paused', paused);
-      toggle.setAttribute('aria-label', paused ? '播放品牌动画' : '暂停品牌动画');
-      toggle.title = paused ? '播放品牌动画' : '暂停品牌动画';
+      const label = paused ? '播放开场动画' : '暂停开场动画';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
     };
 
-    const tryPlay = () => {
-      if (userPaused || !visible) return;
+    document.documentElement.classList.add('intro-active');
+    background.forEach((element) => {
+      element.inert = true;
+    });
+    document.addEventListener('keydown', onKeydown);
+
+    if (film) {
       film.muted = true;
-      const playing = film.play();
-      if (playing && typeof playing.then === 'function') {
-        playing.then(sync).catch(() => {
-          userPaused = true;
-          sync();
+      film.loop = false;
+
+      film.addEventListener('playing', () => {
+        window.clearTimeout(errorTimer);
+        intro.classList.add('is-playing');
+        sync();
+      });
+      film.addEventListener('play', sync);
+      film.addEventListener('pause', sync);
+      film.addEventListener('ended', () => finish());
+      film.addEventListener('timeupdate', updateProgress);
+      film.addEventListener('loadedmetadata', updateProgress);
+
+      const handleFilmError = () => {
+        if (film.readyState >= 2) return;
+        window.clearTimeout(errorTimer);
+        errorTimer = window.setTimeout(() => finish(), 1200);
+      };
+      film.addEventListener('error', handleFilmError);
+      $$('source', film).forEach((source) => source.addEventListener('error', handleFilmError));
+      if (film.error) handleFilmError();
+
+      // 有些浏览器会在脚本执行前就开始自动播放。
+      if (!film.paused && film.readyState >= 2) {
+        intro.classList.add('is-playing');
+      }
+
+      const tryPlay = () => {
+        film.muted = true;
+        const playing = film.play();
+        if (playing && typeof playing.then === 'function') {
+          playing.catch(() => sync());
+        }
+      };
+
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          if (finished) return;
+          if (film.ended) {
+            finish();
+            return;
+          }
+          if (film.paused) tryPlay();
+          else film.pause();
         });
       }
-    };
 
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        if (film.paused || film.ended) {
-          userPaused = false;
-          tryPlay();
-        } else {
-          userPaused = true;
-          film.pause();
-        }
-      });
-    }
-
-    film.addEventListener('play', sync);
-    film.addEventListener('pause', sync);
-    film.addEventListener('error', () => {
-      userPaused = true;
-      if (toggle) toggle.hidden = true;
-      sync();
-    });
-
-    if (supportsObserver) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            visible = entry.isIntersecting;
-            if (visible) {
-              tryPlay();
-            } else {
-              film.pause();
-            }
-          });
-        },
-        { threshold: 0.18 }
-      );
-      observer.observe(film);
-    } else {
+      film.preload = 'auto';
+      film.load();
       tryPlay();
+      sync();
     }
 
-    if (userPaused) film.pause();
-    sync();
+    if (skip) {
+      skip.addEventListener('click', () => finish());
+    }
+
+    updateProgress();
+    intro.focus({ preventScroll: true });
 
     if (motionQuery.addEventListener) {
       motionQuery.addEventListener('change', (event) => {
-        if (event.matches) {
-          userPaused = true;
-          film.pause();
-        }
+        if (event.matches) finish(true);
       });
     }
   }
@@ -797,8 +859,8 @@
       let darkActive = false;
       if (darkSection) {
         const rect = darkSection.getBoundingClientRect();
-        const edge = header.offsetHeight + 1;
-        darkActive = rect.top <= edge && rect.bottom > edge;
+        const edge = header.offsetHeight;
+        darkActive = rect.top < edge && rect.bottom > edge;
       }
       header.classList.toggle('is-hero-dark', darkActive);
       if (themeColor) {
@@ -977,7 +1039,7 @@
     renderProducts();
     renderCart();
     setupReveals();
-    setupBrandFilm();
+    setupIntro();
     setupMenu();
     setupOverlayBehavior();
     setupClicks();
