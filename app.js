@@ -811,6 +811,61 @@
   }
 
   /* ----------------------------------------------------------------------
+     8.5 按钮光环：悬停 / 聚焦时光环渐显，按下时向外扩散
+     ---------------------------------------------------------------------- */
+
+  function setupButtonHalos() {
+    const selector = [
+      '.button',
+      '.install-button',
+      '.cart-button',
+      '.menu-button',
+      '.brand-film-toggle',
+      '.modal-close',
+      '.product-quick',
+      '.text-button',
+      '.contact-copy',
+      '.cart-remove',
+      '.qty button',
+    ].join(',');
+    const timers = new WeakMap();
+
+    const trigger = (target) => {
+      if (!target || target.disabled) return;
+      target.classList.remove('is-haloing');
+      // 连续点击时重新触发动画。
+      void target.offsetWidth;
+      target.classList.add('is-haloing');
+      window.clearTimeout(timers.get(target));
+      timers.set(
+        target,
+        window.setTimeout(() => target.classList.remove('is-haloing'), 780)
+      );
+    };
+
+    const findTarget = (event) => {
+      if (!(event.target instanceof Element)) return null;
+      return event.target.closest(selector);
+    };
+
+    document.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      trigger(findTarget(event));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      trigger(findTarget(event));
+    });
+
+    // 兜底：屏幕阅读器或脚本触发的 click 没有 pointerdown。
+    document.addEventListener('click', (event) => {
+      const target = findTarget(event);
+      if (target && !target.classList.contains('is-haloing')) trigger(target);
+    });
+  }
+
+  /* ----------------------------------------------------------------------
      9. 安装 App / 离线缓存
      ---------------------------------------------------------------------- */
 
@@ -928,6 +983,7 @@
     setupClicks();
     setupCart();
     setupHeader();
+    setupButtonHalos();
     setupInstall();
   }
 
